@@ -10,19 +10,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "department")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Department {
 
     @Id
@@ -32,6 +22,38 @@ public class Department {
     private String name;
 
     @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @Builder.Default
     private List<Employee> employees = new ArrayList<>();
+
+    public Department() {}
+
+    public Department(Long id, String name, List<Employee> employees) {
+        this.id = id;
+        this.name = name;
+        this.employees = employees == null ? new ArrayList<>() : employees;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public List<Employee> getEmployees() { return employees; }
+    public void setEmployees(List<Employee> employees) { this.employees = employees; }
+
+    public static DepartmentBuilder builder() {
+        return new DepartmentBuilder();
+    }
+
+    public static class DepartmentBuilder {
+        private Long id;
+        private String name;
+        private List<Employee> employees = new ArrayList<>();
+
+        public DepartmentBuilder id(Long id) { this.id = id; return this; }
+        public DepartmentBuilder name(String name) { this.name = name; return this; }
+        public DepartmentBuilder employees(List<Employee> employees) { this.employees = employees; return this; }
+
+        public Department build() {
+            return new Department(id, name, employees);
+        }
+    }
 }

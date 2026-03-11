@@ -5,17 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class EmployeeRequestDto {
 
     @NotBlank(message = "Address is required")
@@ -36,4 +26,25 @@ public class EmployeeRequestDto {
 
     @NotNull(message = "Department is required")
     private Long departmentId;
+
+    public EmployeeRequestDto() {}
+
+    public EmployeeRequestDto(String address, String pin, String email, String contact, Long departmentId) {
+        this.address = address;
+        this.pin = pin;
+        this.email = email;
+        this.contact = contact;
+        this.departmentId = departmentId;
+    }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+    public String getPin() { return pin; }
+    public void setPin(String pin) { this.pin = pin; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getContact() { return contact; }
+    public void setContact(String contact) { this.contact = contact; }
+    public Long getDepartmentId() { return departmentId; }
+    public void setDepartmentId(Long departmentId) { this.departmentId = departmentId; }
 }

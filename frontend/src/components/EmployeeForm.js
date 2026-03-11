@@ -71,86 +71,112 @@ function EmployeeForm({ initialData, departments, onSubmit, onCancel, submitting
   };
 
   return (
-    <div className="card shadow-sm border-0 mb-4 animate-rise">
-      <div className="card-body">
-        <h5 className="card-title mb-3">{initialData ? "Update Employee" : "Add Employee"}</h5>
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 p-6 animate-rise">
+      <h5 className="text-xl font-bold text-gray-800 mb-6">{initialData ? "Update Employee" : "Add Employee"}</h5>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="row g-3">
-            <div className="col-md-6">
-              <label className="form-label">Address</label>
-              <input
-                name="address"
-                className={`form-control ${errors.address ? "is-invalid" : ""}`}
-                value={formData.address}
-                onChange={handleChange}
-              />
-              {errors.address && <div className="invalid-feedback">{errors.address}</div>}
-            </div>
-
-            <div className="col-md-6">
-              <label className="form-label">Pin</label>
-              <input
-                name="pin"
-                className={`form-control ${errors.pin ? "is-invalid" : ""}`}
-                value={formData.pin}
-                onChange={handleChange}
-              />
-              {errors.pin && <div className="invalid-feedback">{errors.pin}</div>}
-            </div>
-
-            <div className="col-md-6">
-              <label className="form-label">Email</label>
-              <input
-                name="email"
-                type="email"
-                className={`form-control ${errors.email ? "is-invalid" : ""}`}
-                value={formData.email}
-                onChange={handleChange}
-              />
-              {errors.email && <div className="invalid-feedback">{errors.email}</div>}
-            </div>
-
-            <div className="col-md-6">
-              <label className="form-label">Contact</label>
-              <input
-                name="contact"
-                className={`form-control ${errors.contact ? "is-invalid" : ""}`}
-                value={formData.contact}
-                onChange={handleChange}
-              />
-              {errors.contact && <div className="invalid-feedback">{errors.contact}</div>}
-            </div>
-
-            <div className="col-md-6">
-              <label className="form-label">Department</label>
-              <select
-                name="departmentId"
-                className={`form-select ${errors.departmentId ? "is-invalid" : ""}`}
-                value={formData.departmentId}
-                onChange={handleChange}
-              >
-                <option value="">Select department</option>
-                {departments.map((department) => (
-                  <option key={department.id} value={department.id}>
-                    {department.name}
-                  </option>
-                ))}
-              </select>
-              {errors.departmentId && <div className="invalid-feedback">{errors.departmentId}</div>}
-            </div>
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+            <input
+              name="address"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition-colors ${
+                errors.address 
+                  ? "border-red-500 focus:ring-red-500 focus:border-red-500 bg-red-50" 
+                  : "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+              }`}
+              value={formData.address}
+              onChange={handleChange}
+            />
+            {errors.address && <p className="mt-1 text-sm text-red-600">{errors.address}</p>}
           </div>
 
-          <div className="d-flex gap-2 mt-4">
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
-              {submitting ? "Saving..." : initialData ? "Update" : "Create"}
-            </button>
-            <button type="button" className="btn btn-outline-secondary" onClick={onCancel}>
-              Cancel
-            </button>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Pin</label>
+            <input
+              name="pin"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition-colors ${
+                errors.pin 
+                  ? "border-red-500 focus:ring-red-500 focus:border-red-500 bg-red-50" 
+                  : "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+              }`}
+              value={formData.pin}
+              onChange={handleChange}
+            />
+            {errors.pin && <p className="mt-1 text-sm text-red-600">{errors.pin}</p>}
           </div>
-        </form>
-      </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input
+              name="email"
+              type="email"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition-colors ${
+                errors.email 
+                  ? "border-red-500 focus:ring-red-500 focus:border-red-500 bg-red-50" 
+                  : "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+              }`}
+              value={formData.email}
+              onChange={handleChange}
+            />
+            {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Contact</label>
+            <input
+              name="contact"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition-colors ${
+                errors.contact 
+                  ? "border-red-500 focus:ring-red-500 focus:border-red-500 bg-red-50" 
+                  : "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+              }`}
+              value={formData.contact}
+              onChange={handleChange}
+            />
+            {errors.contact && <p className="mt-1 text-sm text-red-600">{errors.contact}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+            <select
+              name="departmentId"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition-colors bg-white ${
+                errors.departmentId 
+                  ? "border-red-500 focus:ring-red-500 focus:border-red-500 bg-red-50" 
+                  : "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+              }`}
+              value={formData.departmentId}
+              onChange={handleChange}
+            >
+              <option value="">Select department</option>
+              {departments.map((department) => (
+                <option key={department.id} value={department.id}>
+                  {department.name}
+                </option>
+              ))}
+            </select>
+            {errors.departmentId && <p className="mt-1 text-sm text-red-600">{errors.departmentId}</p>}
+          </div>
+        </div>
+
+        <div className="flex gap-3 mt-6">
+          <button 
+            type="submit" 
+            className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded shadow transition-colors disabled:opacity-50 disabled:cursor-not-allowed" 
+            disabled={submitting}
+          >
+            {submitting ? "Saving..." : initialData ? "Update" : "Create"}
+          </button>
+          <button 
+            type="button" 
+            className="bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded py-2 px-6 transition-colors" 
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

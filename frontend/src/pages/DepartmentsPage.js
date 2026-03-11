@@ -62,10 +62,10 @@ function DepartmentsPage() {
 
   return (
     <section>
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-        <h2 className="h4 m-0">Department Management</h2>
+      <div className="flex flex-wrap justify-between items-center mb-6 gap-2">
+        <h2 className="text-2xl font-bold text-gray-800 m-0">Department Management</h2>
         <button
-          className="btn btn-primary"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded shadow transition-colors"
           onClick={() => {
             setEditingDepartment(null);
             setShowForm((prev) => !prev);

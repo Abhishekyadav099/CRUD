@@ -9,15 +9,18 @@ import com.company.management.repository.DepartmentRepository;
 import com.company.management.repository.EmployeeRepository;
 import com.company.management.service.DepartmentService;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class DepartmentServiceImpl implements DepartmentService {
 
     private final DepartmentRepository departmentRepository;
     private final EmployeeRepository employeeRepository;
+
+    public DepartmentServiceImpl(DepartmentRepository departmentRepository, EmployeeRepository employeeRepository) {
+        this.departmentRepository = departmentRepository;
+        this.employeeRepository = employeeRepository;
+    }
 
     @Override
     public DepartmentResponseDto createDepartment(DepartmentRequestDto requestDto) {
